@@ -1,0 +1,9 @@
+{# ไฟล์ templates/partials/messages.html #}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible"
+     role="alert">
+    {{ message }}
+    <button type="button" class="btn-close"
+            data-bs-dismiss="alert" aria-label="ปิด"></button>
+</div>
+{% endfor %}

@@ -1,0 +1,9 @@
+# ไฟล์ .dockerignore
+.env*
+.git
+.venv
+venv
+media
+staticfiles
+htmlcov
+**/__pycache__

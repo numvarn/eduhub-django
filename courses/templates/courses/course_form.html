@@ -1,0 +1,17 @@
+{# ไฟล์ courses/templates/courses/course_form.html (ฉบับเต็ม) #}
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">{{ page_title }}</h1>
+<form method="post" novalidate
+      {% if form.is_multipart %}
+          enctype="multipart/form-data"
+      {% endif %}>
+    {% include "partials/form.html" %}
+    <button class="btn btn-primary">บันทึก</button>
+    <a class="btn btn-link"
+       href="{% url 'courses:list' %}">ยกเลิก</a>
+</form>
+{% endblock %}

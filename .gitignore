@@ -1,0 +1,10 @@
+.env
+.env.prod
+.venv/
+venv/
+__pycache__/
+media/
+staticfiles/
+htmlcov/
+.coverage
+backup.sql

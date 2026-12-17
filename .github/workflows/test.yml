@@ -1,0 +1,36 @@
+# ไฟล์ .github/workflows/test.yml
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: eduhub_user
+          POSTGRES_PASSWORD: ci_password
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-retries 5
+        ports: ["5432:5432"]
+    env:
+      SECRET_KEY: ci-only-not-a-real-secret
+      DB_NAME: eduhub_db
+      DB_USER: eduhub_user
+      DB_PASSWORD: ci_password
+      DB_HOST: localhost
+      MAIL_HOST: localhost
+      CONTACT_EMAIL: office@example.com
+      SITE_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: >-
+          python manage.py test
+          --settings=eduhub.settings.test

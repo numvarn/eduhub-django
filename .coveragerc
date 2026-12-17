@@ -1,0 +1,8 @@
+# ไฟล์ .coveragerc
+[run]
+source = accounts, courses
+branch = True
+omit = */migrations/*, */tests/*
+
+[report]
+skip_covered = True

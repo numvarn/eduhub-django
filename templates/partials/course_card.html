@@ -1,0 +1,19 @@
+{# ไฟล์ templates/partials/course_card.html #}
+<div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+        <div class="card-body">
+            <span class="badge text-bg-primary mb-2">
+                {{ course.code|upper }}
+            </span>
+            <h2 class="h5">{{ course.title }}</h2>
+            <p class="text-muted small mb-3">
+                {{ course.category|default:"ทั่วไป" }}
+                จำนวน {{ course.credits }} หน่วยกิต
+            </p>
+            <a class="btn btn-outline-primary btn-sm"
+               href="{{ course.get_absolute_url }}">
+                ดูรายละเอียดรายวิชา
+            </a>
+        </div>
+    </div>
+</div>

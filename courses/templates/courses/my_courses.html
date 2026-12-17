@@ -1,0 +1,20 @@
+{# ไฟล์ courses/templates/courses/my_courses.html #}
+{% extends "base.html" %}
+
+{% block title %}รายวิชาของฉัน - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">รายวิชาของฉัน</h1>
+<ul class="list-group">
+    {% for item in enrollments %}
+        <li class="list-group-item">
+            <a href="{{ item.course.get_absolute_url }}">
+                {{ item.course }}
+            </a>
+            ผลการเรียน: {{ item.grade|default:"ยังไม่ประกาศ" }}
+        </li>
+    {% empty %}
+        <li class="list-group-item">ยังไม่ได้ลงทะเบียนวิชาใด</li>
+    {% endfor %}
+</ul>
+{% endblock %}

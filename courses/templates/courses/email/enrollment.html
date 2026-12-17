@@ -1,0 +1,14 @@
+{# ไฟล์ courses/templates/courses/email/enrollment.html #}
+<div style="font-family: sans-serif; max-width: 480px;
+            border: 1px solid #dee2e6; padding: 24px">
+    <h1 style="font-size: 20px; color: #0d6efd">
+        ลงทะเบียนเรียนสำเร็จ
+    </h1>
+    <p>สวัสดี {{ student.first_name }}</p>
+    <p>
+        ระบบได้บันทึกการลงทะเบียนรายวิชา
+        <strong>{{ course }}</strong>
+        จำนวน {{ course.credits }} หน่วยกิตแล้ว
+    </p>
+    <p><a href="{{ course_url }}">ดูรายละเอียดรายวิชา</a></p>
+</div>

@@ -1,0 +1,8 @@
+{# ไฟล์ courses/templates/courses/email/enrollment.txt #}
+{% autoescape off %}สวัสดี {{ student.first_name }}
+
+ระบบได้บันทึกการลงทะเบียนรายวิชา {{ course }} แล้ว
+จำนวน {{ course.credits }} หน่วยกิต
+
+ดูรายละเอียด: {{ course_url }}
+{% endautoescape %}

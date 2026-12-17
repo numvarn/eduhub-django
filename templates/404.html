@@ -1,0 +1,11 @@
+{# ไฟล์ templates/404.html #}
+{% extends "base.html" %}
+
+{% block title %}ไม่พบหน้าที่ต้องการ - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3">404: ไม่พบหน้าที่ต้องการ</h1>
+<p>หน้านี้อาจถูกลบหรือที่อยู่ไม่ถูกต้อง</p>
+<a class="btn btn-primary btn-sm"
+   href="{% url 'courses:list' %}">ดูรายวิชาทั้งหมด</a>
+{% endblock %}

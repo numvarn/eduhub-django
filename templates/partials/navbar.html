@@ -1,0 +1,42 @@
+{# ไฟล์ templates/partials/navbar.html #}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">EduHub</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#main-menu"
+                aria-label="เปิดหรือปิดเมนู">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-menu">
+            <div class="navbar-nav">
+                <a class="nav-link"
+                   href="{% url 'courses:list' %}">รายวิชาทั้งหมด</a>
+                <a class="nav-link"
+                   href="{% url 'contact' %}">ติดต่อสาขาวิชา</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <a class="nav-link"
+                       href="{% url 'courses:my' %}">รายวิชาของฉัน</a>
+                    <a class="nav-link"
+                       href="{% url 'accounts:profile' %}">
+                        {{ user.get_full_name|default:user.username }}
+                    </a>
+                    <form method="post"
+                          action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-light btn-sm">
+                            ออกจากระบบ
+                        </button>
+                    </form>
+                {% else %}
+                    <a class="nav-link"
+                       href="{% url 'accounts:login' %}">เข้าสู่ระบบ</a>
+                    <a class="nav-link"
+                       href="{% url 'accounts:signup' %}">สมัครสมาชิก</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

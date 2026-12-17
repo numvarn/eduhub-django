@@ -1,0 +1,11 @@
+{# ไฟล์ templates/403.html #}
+{% extends "base.html" %}
+
+{% block title %}ไม่มีสิทธิ์เข้าถึง - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3">403: ไม่มีสิทธิ์เข้าถึงหน้านี้</h1>
+<p>หากเชื่อว่าควรมีสิทธิ์ กรุณาติดต่อผู้ดูแลหลักสูตร</p>
+<a class="btn btn-primary btn-sm"
+   href="{% url 'courses:list' %}">ดูรายวิชาทั้งหมด</a>
+{% endblock %}

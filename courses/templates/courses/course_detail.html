@@ -1,0 +1,99 @@
+{# ไฟล์ courses/templates/courses/course_detail.html (ฉบับเต็ม) #}
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3">{{ course.code }}: {{ course.title }}</h1>
+<p>
+    {% for tag in course.tags.all %}
+        <span class="badge text-bg-secondary">
+            {{ tag.name }}
+        </span>
+    {% endfor %}
+    {% if not course.is_active %}
+        <span class="badge text-bg-danger">ไม่เปิดสอน</span>
+    {% endif %}
+</p>
+<ul>
+    <li>หมวดหมู่: {{ course.category|default:"ยังไม่กำหนด" }}</li>
+    <li>ระดับ: {{ course.get_level_display }}</li>
+    <li>
+        จำนวน {{ course.credits }} หน่วยกิต
+        ({{ course.total_hours }} ชั่วโมง)
+    </li>
+    <li>ค่าธรรมเนียม {{ course.tuition_fee }} บาท</li>
+</ul>
+{% if course.syllabus %}
+    <h2 class="h5">วัตถุประสงค์การเรียนรู้</h2>
+    <p>{{ course.syllabus.objectives|linebreaksbr }}</p>
+{% endif %}
+{% if course.cover %}
+    <img src="{{ course.cover.url }}"
+         class="img-fluid mb-3 course-cover"
+         alt="ภาพหน้าปกรายวิชา {{ course.title }}">
+{% endif %}
+<h2 class="h5">เอกสารประกอบการสอน</h2>
+<ul>
+    {% for material in course.materials.all %}
+        <li>
+            <a href="{{ material.file.url }}">
+                {{ material.title }}
+            </a>
+            ({{ material.file.size|filesizeformat }})
+        </li>
+    {% empty %}
+        <li>ยังไม่มีเอกสาร</li>
+    {% endfor %}
+</ul>
+{% partialdef enroll-box inline %}
+<div id="enroll-box" class="mb-3">
+    {% if enroll_text %}
+        <p class="alert alert-{{ enroll_level }} py-2"
+           role="status">{{ enroll_text }}</p>
+    {% endif %}
+    {% if is_enrolled %}
+        <span class="badge text-bg-success">ลงทะเบียนแล้ว</span>
+    {% elif user.is_authenticated %}
+        {% url 'courses:enroll' course.pk as enroll_url %}
+        <form method="post" action="{{ enroll_url }}"
+              hx-post="{{ enroll_url }}"
+              hx-target="#enroll-box" hx-swap="outerHTML">
+            {% csrf_token %}
+            <button class="btn btn-success btn-sm">
+                ลงทะเบียนเรียน
+            </button>
+        </form>
+    {% else %}
+        {% url 'accounts:login' as login_url %}
+        <a class="btn btn-success btn-sm"
+           href="{{ login_url }}?next={{ request.path }}">
+            เข้าสู่ระบบเพื่อลงทะเบียน
+        </a>
+    {% endif %}
+</div>
+{% endpartialdef enroll-box %}
+{% block actions %}
+{% if can_manage %}
+<form method="post" class="mb-3"
+      action="{% url 'courses:toggle' course.pk %}">
+    {% csrf_token %}
+    <a class="btn btn-outline-success btn-sm"
+       href="{% url 'courses:material-create' course.pk %}">
+        เพิ่มเอกสาร
+    </a>
+    <a class="btn btn-warning btn-sm"
+       href="{% url 'courses:update' course.pk %}">แก้ไข</a>
+    <button class="btn btn-outline-primary btn-sm">
+        {{ course.is_active|yesno:"ปิด,เปิด" }}การสอน
+    </button>
+    {% if perms.courses.delete_course %}
+        <a class="btn btn-danger btn-sm"
+           href="{% url 'courses:delete' course.pk %}">ลบ</a>
+    {% endif %}
+</form>
+{% endif %}
+{% endblock %}
+<a class="btn btn-secondary btn-sm"
+   href="{% url 'courses:list' %}">กลับไปหน้ารายการรายวิชา</a>
+{% endblock %}

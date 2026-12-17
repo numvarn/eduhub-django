@@ -1,0 +1,24 @@
+{# ไฟล์ courses/templates/courses/home.html (ฉบับเต็ม) #}
+{% extends "base.html" %}
+
+{% block content %}
+<h1>ยินดีต้อนรับสู่ EduHub</h1>
+<p class="lead">
+    เปิดสอน {{ summary.total }} รายวิชา
+    รวม {{ summary.credits|default:0 }} หน่วยกิต
+</p>
+<a class="btn btn-primary"
+   href="{% url 'courses:list' %}">ดูรายวิชาทั้งหมด</a>
+{% if recent_courses %}
+    <h2 class="h5 mt-4">รายวิชาที่เปิดดูล่าสุด</h2>
+    <ul>
+        {% for course in recent_courses %}
+            <li>
+                <a href="{{ course.get_absolute_url }}">
+                    {{ course }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

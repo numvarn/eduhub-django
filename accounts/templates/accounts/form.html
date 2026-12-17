@@ -1,0 +1,31 @@
+{# ไฟล์ accounts/templates/accounts/form.html #}
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">{{ page_title }}</h1>
+<form method="post" novalidate
+      {% if form.is_multipart %}
+          enctype="multipart/form-data"
+      {% endif %}>
+    {% include "partials/form.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary">{{ page_title }}</button>
+</form>
+<button type="button" id="toggle-password"
+        class="btn btn-link px-0">แสดงหรือซ่อนรหัสผ่าน</button>
+<script nonce="{{ csp_nonce }}">
+    const fields = document.querySelectorAll(
+        "[type=password]"
+    );
+    const button = document.getElementById("toggle-password");
+    button.hidden = fields.length === 0;
+    button.addEventListener("click", () => {
+        fields.forEach((field) => {
+            field.type = field.type === "text"
+                ? "password" : "text";
+        });
+    });
+</script>
+{% endblock %}

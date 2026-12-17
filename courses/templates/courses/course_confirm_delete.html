@@ -1,0 +1,17 @@
+{# ไฟล์ courses/templates/courses/course_confirm_delete.html #}
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3">ยืนยันการลบรายวิชา</h1>
+<p>ต้องการลบ {{ object }} หรือไม่</p>
+<p class="text-danger">
+    การลงทะเบียนของรายวิชานี้
+    {{ object.enrollment_set.count }} รายการจะถูกลบไปด้วย
+</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">ยืนยันการลบ</button>
+    <a class="btn btn-link"
+       href="{{ object.get_absolute_url }}">ยกเลิก</a>
+</form>
+{% endblock %}

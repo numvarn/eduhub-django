@@ -1,0 +1,9 @@
+# ไฟล์ eduhub/health.py
+from django.db import connection
+from django.http import HttpRequest, HttpResponse
+
+def healthz(request: HttpRequest) -> HttpResponse:
+    """ใช้ให้แพลตฟอร์มตรวจว่าเว็บและฐานข้อมูลพร้อมใช้งาน"""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+    return HttpResponse("ok", content_type="text/plain")

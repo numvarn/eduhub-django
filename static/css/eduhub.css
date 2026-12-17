@@ -1,0 +1,27 @@
+/* ไฟล์ static/css/eduhub.css (สไตล์เพิ่มเติมเฉพาะโปรเจกต์ EduHub) */
+body {
+    background-color: #f8fafc;
+}
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ไฟล์ static/css/eduhub.css (เพิ่มต่อท้าย: กรอบสีแดงเมื่อข้อมูลผิด) */
+[aria-invalid="true"] {
+    border-color: #dc3545;
+}
+
+/* ไฟล์ static/css/eduhub.css (เพิ่มต่อท้าย) */
+.course-cover {
+    max-height: 180px;
+}
+
+/* ไฟล์ static/css/eduhub.css (เพิ่มต่อท้าย) */
+.htmx-indicator {
+    visibility: hidden;
+}
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+    visibility: visible;
+}

@@ -1,0 +1,37 @@
+{# ไฟล์ courses/templates/courses/course_list.html (ฉบับเต็ม) #}
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - EduHub{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">{{ page_title }}</h1>
+<form method="get" class="input-group mb-4"
+      hx-get="{{ request.path }}" hx-target="#results"
+      hx-trigger="submit, input changed delay:300ms"
+      hx-push-url="true" hx-indicator="#loading">
+    <input type="search" name="q" value="{{ keyword }}"
+           class="form-control" aria-label="คำค้นหา"
+           placeholder="ค้นหาจากรหัสหรือชื่อรายวิชา">
+    <button class="btn btn-primary">ค้นหา</button>
+</form>
+{% block actions %}
+{% if perms.courses.add_course %}
+<p><a class="btn btn-success btn-sm"
+      href="{% url 'courses:create' %}">เพิ่มรายวิชา</a></p>
+{% endif %}
+{% endblock %}
+<p id="loading" class="htmx-indicator">กำลังค้นหา...</p>
+<div id="results" aria-live="polite">
+    {% partialdef results inline %}
+    <p>พบ {{ paginator.count }} วิชา</p>
+    <div class="row g-3">
+        {% for course in courses %}
+            {% include "partials/course_card.html" %}
+        {% empty %}
+            <p class="text-muted">ไม่พบรายวิชาที่ตรงกับคำค้นหา</p>
+        {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+    {% endpartialdef results %}
+</div>
+{% endblock %}

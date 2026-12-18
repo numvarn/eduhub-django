@@ -35,7 +35,7 @@ python experiments/ch06/bench_stock.py --output bench_stock.csv
 
 | ไฟล์ | เนื้อหา |
 |---|---|
-| `bench_stock_mac.csv` | ผลที่ใช้ในตารางที่ 6.8 รันบน macOS ชิป Apple, Python 3.15.0, Django 6.1.4 |
+| `bench_stock_mac.csv` | ผลที่ใช้ในตารางที่ 6.8 รันบน macOS ชิป Apple, Python 3.15.0, Django 6.1.4, PostgreSQL 16.13 |
 | `bench_stock.csv` | ผลทดลองบน Linux, Python 3.13, PostgreSQL 16 |
 | `bench_stock_repeat.csv` | ผลทดลองซ้ำบน Linux ในเงื่อนไขเดิม |
 

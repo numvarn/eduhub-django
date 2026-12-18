@@ -93,6 +93,7 @@ python manage.py test --settings=eduhub.settings.test
 | `render.yaml` | การติดตั้งบน Render (บทที่ 13) |
 | `render-free.yaml` | การสาธิตบน Render ด้วยแผนฟรี ไม่มีตัวทำงาน |
 | `experiments/ch06/` | ผลการทดลองเปรียบเทียบวิธีดึงข้อมูล (บทที่ 6) |
+| `experiments/ch12/` | การทดสอบภาระของหน้ารายการรายวิชา (บทที่ 12) |
 | `eduhub/settings/vercel.py`, `vercel.json`, `build-vercel.sh` | การติดตั้งบน Vercel ร่วมกับ Neon (บทที่ 14) |
 
 ## ข้อควรระวัง

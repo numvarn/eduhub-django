@@ -2,6 +2,7 @@
 # งานทดลองประกอบบทที่ 6: เปรียบเทียบวิธีอ่าน ForeignKey 4 วิธี
 # python manage.py bench_fetch
 # python manage.py bench_fetch --delay-ms 1 --output bench_network.csv
+# เพิ่ม --raw-output ชื่อไฟล์ เพื่อเก็บเวลาของทุกรอบ
 import csv
 import platform
 import statistics
@@ -56,6 +57,10 @@ class Command(BaseCommand):
             help="เวลาหน่วงต่อคำสั่ง ใช้จำลองฐานข้อมูลที่อยู่คนละเครื่อง",
         )
         parser.add_argument("--output", default="bench_fetch.csv")
+        parser.add_argument(
+            "--raw-output", default="",
+            help="ไฟล์ CSV สำหรับเก็บเวลาของทุกรอบ (ไม่ระบุคือไม่เก็บ)",
+        )
 
     def handle(self, *args, **options):
         settings.DEBUG = False  # ไม่ให้การเก็บบันทึก SQL รบกวนเวลา
@@ -68,6 +73,7 @@ class Command(BaseCommand):
             f"{platform.platform()}"
         )
         results = []
+        rounds = []
         for size in options["sizes"]:
             # ข้อมูลทดลองอยู่ในทรานแซกชันและถูกยกเลิกทั้งหมดเมื่อจบ
             with transaction.atomic():
@@ -77,6 +83,11 @@ class Command(BaseCommand):
                         name, build, size,
                         options["repeat"], options["delay_ms"],
                     )
+                    rounds += [
+                        {"rows": size, "method": name,
+                         "round": number, "ms": round(ms, 3)}
+                        for number, ms in enumerate(row.pop("times"), 1)
+                    ]
                     results.append(row)
                     self.stdout.write(
                         f"{size:>6} {name:<18} {row['queries']:>6} คำสั่ง "
@@ -85,11 +96,16 @@ class Command(BaseCommand):
                         f"หน่วยความจำ {row['peak_kb']:>7.0f} KB"
                     )
                 transaction.set_rollback(True)
-        with open(options["output"], "w", newline="", encoding="utf-8-sig") as f:
-            writer = csv.DictWriter(f, fieldnames=results[0])
+        self.write_csv(options["output"], results)
+        if options["raw_output"]:
+            self.write_csv(options["raw_output"], rounds)
+
+    def write_csv(self, path: str, rows: list[dict]) -> None:
+        with open(path, "w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=rows[0])
             writer.writeheader()
-            writer.writerows(results)
-        self.stdout.write(f"บันทึกผลที่ {options['output']}")
+            writer.writerows(rows)
+        self.stdout.write(f"บันทึกผลที่ {path}")
 
     def create_rows(self, size: int, categories: int) -> None:
         cats = Category.objects.bulk_create(
@@ -132,5 +148,5 @@ class Command(BaseCommand):
             "rows": size, "method": name, "queries": meter.count,
             "median_ms": round(median, 3), "iqr_ms": round(q3 - q1, 3),
             "peak_kb": round(peak, 1), "repeat": repeat,
-            "delay_ms": delay_ms,
+            "delay_ms": delay_ms, "times": times,
         }

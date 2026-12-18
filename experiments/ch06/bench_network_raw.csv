@@ -1,0 +1,361 @@
+﻿rows,method,round,ms
+100,ปกติ (FETCH_ONE),1,142.861
+100,ปกติ (FETCH_ONE),2,157.58
+100,ปกติ (FETCH_ONE),3,197.297
+100,ปกติ (FETCH_ONE),4,207.746
+100,ปกติ (FETCH_ONE),5,216.216
+100,ปกติ (FETCH_ONE),6,205.063
+100,ปกติ (FETCH_ONE),7,218.279
+100,ปกติ (FETCH_ONE),8,217.726
+100,ปกติ (FETCH_ONE),9,212.003
+100,ปกติ (FETCH_ONE),10,209.353
+100,ปกติ (FETCH_ONE),11,211.075
+100,ปกติ (FETCH_ONE),12,212.175
+100,ปกติ (FETCH_ONE),13,209.492
+100,ปกติ (FETCH_ONE),14,215.105
+100,ปกติ (FETCH_ONE),15,209.952
+100,ปกติ (FETCH_ONE),16,208.045
+100,ปกติ (FETCH_ONE),17,213.933
+100,ปกติ (FETCH_ONE),18,209.518
+100,ปกติ (FETCH_ONE),19,219.625
+100,ปกติ (FETCH_ONE),20,205.12
+100,ปกติ (FETCH_ONE),21,227.137
+100,ปกติ (FETCH_ONE),22,222.332
+100,ปกติ (FETCH_ONE),23,220.428
+100,ปกติ (FETCH_ONE),24,215.745
+100,ปกติ (FETCH_ONE),25,209.943
+100,ปกติ (FETCH_ONE),26,214.33
+100,ปกติ (FETCH_ONE),27,213.597
+100,ปกติ (FETCH_ONE),28,204.272
+100,ปกติ (FETCH_ONE),29,208.398
+100,ปกติ (FETCH_ONE),30,206.272
+100,select_related,1,2.209
+100,select_related,2,2.282
+100,select_related,3,2.258
+100,select_related,4,2.042
+100,select_related,5,2.103
+100,select_related,6,2.22
+100,select_related,7,2.284
+100,select_related,8,2.369
+100,select_related,9,2.047
+100,select_related,10,2.059
+100,select_related,11,2.078
+100,select_related,12,2.095
+100,select_related,13,2.223
+100,select_related,14,2.225
+100,select_related,15,2.358
+100,select_related,16,2.121
+100,select_related,17,2.143
+100,select_related,18,2.254
+100,select_related,19,2.316
+100,select_related,20,2.103
+100,select_related,21,2.131
+100,select_related,22,2.152
+100,select_related,23,2.193
+100,select_related,24,2.323
+100,select_related,25,2.231
+100,select_related,26,2.118
+100,select_related,27,2.166
+100,select_related,28,2.302
+100,select_related,29,2.394
+100,select_related,30,2.117
+100,prefetch_related,1,3.883
+100,prefetch_related,2,4.067
+100,prefetch_related,3,3.96
+100,prefetch_related,4,3.98
+100,prefetch_related,5,3.956
+100,prefetch_related,6,4.001
+100,prefetch_related,7,4.064
+100,prefetch_related,8,4.016
+100,prefetch_related,9,3.998
+100,prefetch_related,10,3.986
+100,prefetch_related,11,4.024
+100,prefetch_related,12,3.979
+100,prefetch_related,13,4.005
+100,prefetch_related,14,3.999
+100,prefetch_related,15,3.996
+100,prefetch_related,16,3.999
+100,prefetch_related,17,4.012
+100,prefetch_related,18,3.984
+100,prefetch_related,19,4.006
+100,prefetch_related,20,3.995
+100,prefetch_related,21,3.984
+100,prefetch_related,22,3.972
+100,prefetch_related,23,4.092
+100,prefetch_related,24,4.132
+100,prefetch_related,25,4.132
+100,prefetch_related,26,3.895
+100,prefetch_related,27,4.097
+100,prefetch_related,28,3.978
+100,prefetch_related,29,4.047
+100,prefetch_related,30,4.091
+100,FETCH_PEERS,1,3.963
+100,FETCH_PEERS,2,4.061
+100,FETCH_PEERS,3,3.933
+100,FETCH_PEERS,4,4.064
+100,FETCH_PEERS,5,4.032
+100,FETCH_PEERS,6,3.974
+100,FETCH_PEERS,7,4.005
+100,FETCH_PEERS,8,3.995
+100,FETCH_PEERS,9,3.934
+100,FETCH_PEERS,10,4.097
+100,FETCH_PEERS,11,3.99
+100,FETCH_PEERS,12,4.112
+100,FETCH_PEERS,13,4.244
+100,FETCH_PEERS,14,4.394
+100,FETCH_PEERS,15,4.377
+100,FETCH_PEERS,16,4.262
+100,FETCH_PEERS,17,4.343
+100,FETCH_PEERS,18,4.392
+100,FETCH_PEERS,19,4.249
+100,FETCH_PEERS,20,4.451
+100,FETCH_PEERS,21,4.766
+100,FETCH_PEERS,22,4.705
+100,FETCH_PEERS,23,4.472
+100,FETCH_PEERS,24,4.78
+100,FETCH_PEERS,25,4.538
+100,FETCH_PEERS,26,4.513
+100,FETCH_PEERS,27,4.53
+100,FETCH_PEERS,28,4.489
+100,FETCH_PEERS,29,4.946
+100,FETCH_PEERS,30,5.059
+1000,ปกติ (FETCH_ONE),1,1945.939
+1000,ปกติ (FETCH_ONE),2,2129.903
+1000,ปกติ (FETCH_ONE),3,2072.603
+1000,ปกติ (FETCH_ONE),4,2091.018
+1000,ปกติ (FETCH_ONE),5,2075.621
+1000,ปกติ (FETCH_ONE),6,2111.404
+1000,ปกติ (FETCH_ONE),7,2073.978
+1000,ปกติ (FETCH_ONE),8,2067.114
+1000,ปกติ (FETCH_ONE),9,2077.026
+1000,ปกติ (FETCH_ONE),10,2073.708
+1000,ปกติ (FETCH_ONE),11,2025.718
+1000,ปกติ (FETCH_ONE),12,2055.077
+1000,ปกติ (FETCH_ONE),13,2086.128
+1000,ปกติ (FETCH_ONE),14,2078.619
+1000,ปกติ (FETCH_ONE),15,2059.844
+1000,ปกติ (FETCH_ONE),16,2262.745
+1000,ปกติ (FETCH_ONE),17,2275.687
+1000,ปกติ (FETCH_ONE),18,2197.768
+1000,ปกติ (FETCH_ONE),19,2113.33
+1000,ปกติ (FETCH_ONE),20,2102.684
+1000,ปกติ (FETCH_ONE),21,2058.427
+1000,ปกติ (FETCH_ONE),22,2039.442
+1000,ปกติ (FETCH_ONE),23,2186.222
+1000,ปกติ (FETCH_ONE),24,1868.405
+1000,ปกติ (FETCH_ONE),25,1853.467
+1000,ปกติ (FETCH_ONE),26,2161.865
+1000,ปกติ (FETCH_ONE),27,2066.734
+1000,ปกติ (FETCH_ONE),28,2195.218
+1000,ปกติ (FETCH_ONE),29,2089.309
+1000,ปกติ (FETCH_ONE),30,2125.169
+1000,select_related,1,7.073
+1000,select_related,2,7.133
+1000,select_related,3,6.751
+1000,select_related,4,7.056
+1000,select_related,5,7.26
+1000,select_related,6,6.663
+1000,select_related,7,6.954
+1000,select_related,8,7.223
+1000,select_related,9,6.801
+1000,select_related,10,6.918
+1000,select_related,11,7.139
+1000,select_related,12,20.913
+1000,select_related,13,7.334
+1000,select_related,14,7.009
+1000,select_related,15,7.122
+1000,select_related,16,6.885
+1000,select_related,17,7.178
+1000,select_related,18,7.222
+1000,select_related,19,7.333
+1000,select_related,20,7.132
+1000,select_related,21,6.889
+1000,select_related,22,7.135
+1000,select_related,23,6.769
+1000,select_related,24,7.157
+1000,select_related,25,6.799
+1000,select_related,26,6.848
+1000,select_related,27,6.876
+1000,select_related,28,6.891
+1000,select_related,29,6.791
+1000,select_related,30,6.714
+1000,prefetch_related,1,7.563
+1000,prefetch_related,2,7.155
+1000,prefetch_related,3,7.145
+1000,prefetch_related,4,7.316
+1000,prefetch_related,5,7.441
+1000,prefetch_related,6,7.074
+1000,prefetch_related,7,7.135
+1000,prefetch_related,8,7.181
+1000,prefetch_related,9,7.399
+1000,prefetch_related,10,7.245
+1000,prefetch_related,11,6.997
+1000,prefetch_related,12,7.039
+1000,prefetch_related,13,7.153
+1000,prefetch_related,14,7.194
+1000,prefetch_related,15,7.508
+1000,prefetch_related,16,7.086
+1000,prefetch_related,17,19.895
+1000,prefetch_related,18,7.67
+1000,prefetch_related,19,7.455
+1000,prefetch_related,20,7.077
+1000,prefetch_related,21,7.329
+1000,prefetch_related,22,7.47
+1000,prefetch_related,23,7.047
+1000,prefetch_related,24,7.078
+1000,prefetch_related,25,7.191
+1000,prefetch_related,26,7.26
+1000,prefetch_related,27,7.5
+1000,prefetch_related,28,7.025
+1000,prefetch_related,29,7.208
+1000,prefetch_related,30,7.302
+1000,FETCH_PEERS,1,7.746
+1000,FETCH_PEERS,2,7.57
+1000,FETCH_PEERS,3,7.374
+1000,FETCH_PEERS,4,7.484
+1000,FETCH_PEERS,5,7.626
+1000,FETCH_PEERS,6,7.523
+1000,FETCH_PEERS,7,7.445
+1000,FETCH_PEERS,8,7.564
+1000,FETCH_PEERS,9,7.576
+1000,FETCH_PEERS,10,7.389
+1000,FETCH_PEERS,11,7.624
+1000,FETCH_PEERS,12,7.527
+1000,FETCH_PEERS,13,7.43
+1000,FETCH_PEERS,14,7.424
+1000,FETCH_PEERS,15,7.476
+1000,FETCH_PEERS,16,7.544
+1000,FETCH_PEERS,17,7.461
+1000,FETCH_PEERS,18,7.553
+1000,FETCH_PEERS,19,7.442
+1000,FETCH_PEERS,20,7.558
+1000,FETCH_PEERS,21,7.612
+1000,FETCH_PEERS,22,19.929
+1000,FETCH_PEERS,23,8.14
+1000,FETCH_PEERS,24,7.966
+1000,FETCH_PEERS,25,7.989
+1000,FETCH_PEERS,26,7.716
+1000,FETCH_PEERS,27,7.674
+1000,FETCH_PEERS,28,7.692
+1000,FETCH_PEERS,29,8.147
+1000,FETCH_PEERS,30,7.734
+10000,ปกติ (FETCH_ONE),1,21170.662
+10000,ปกติ (FETCH_ONE),2,20802.452
+10000,ปกติ (FETCH_ONE),3,20929.898
+10000,ปกติ (FETCH_ONE),4,20639.983
+10000,ปกติ (FETCH_ONE),5,20903.476
+10000,ปกติ (FETCH_ONE),6,18800.769
+10000,ปกติ (FETCH_ONE),7,19336.472
+10000,ปกติ (FETCH_ONE),8,20759.551
+10000,ปกติ (FETCH_ONE),9,21069.643
+10000,ปกติ (FETCH_ONE),10,20946.058
+10000,ปกติ (FETCH_ONE),11,20780.18
+10000,ปกติ (FETCH_ONE),12,20856.659
+10000,ปกติ (FETCH_ONE),13,20716.228
+10000,ปกติ (FETCH_ONE),14,21209.551
+10000,ปกติ (FETCH_ONE),15,21590.415
+10000,ปกติ (FETCH_ONE),16,20819.709
+10000,ปกติ (FETCH_ONE),17,21967.675
+10000,ปกติ (FETCH_ONE),18,22015.192
+10000,ปกติ (FETCH_ONE),19,21257.972
+10000,ปกติ (FETCH_ONE),20,20249.643
+10000,ปกติ (FETCH_ONE),21,20668.186
+10000,ปกติ (FETCH_ONE),22,21085.933
+10000,ปกติ (FETCH_ONE),23,20628.741
+10000,ปกติ (FETCH_ONE),24,20647.652
+10000,ปกติ (FETCH_ONE),25,20439.253
+10000,ปกติ (FETCH_ONE),26,20396.953
+10000,ปกติ (FETCH_ONE),27,20479.699
+10000,ปกติ (FETCH_ONE),28,20486.372
+10000,ปกติ (FETCH_ONE),29,20272.12
+10000,ปกติ (FETCH_ONE),30,20437.203
+10000,select_related,1,82.245
+10000,select_related,2,61.413
+10000,select_related,3,59.304
+10000,select_related,4,77.415
+10000,select_related,5,59.664
+10000,select_related,6,77.138
+10000,select_related,7,58.931
+10000,select_related,8,58.594
+10000,select_related,9,75.528
+10000,select_related,10,73.327
+10000,select_related,11,75.688
+10000,select_related,12,58.515
+10000,select_related,13,59.157
+10000,select_related,14,76.449
+10000,select_related,15,58.679
+10000,select_related,16,74.517
+10000,select_related,17,58.531
+10000,select_related,18,57.356
+10000,select_related,19,71.638
+10000,select_related,20,57.206
+10000,select_related,21,75.602
+10000,select_related,22,57.298
+10000,select_related,23,58.112
+10000,select_related,24,71.426
+10000,select_related,25,57.348
+10000,select_related,26,74.416
+10000,select_related,27,57.744
+10000,select_related,28,57.96
+10000,select_related,29,72.336
+10000,select_related,30,57.59
+10000,prefetch_related,1,48.711
+10000,prefetch_related,2,48.539
+10000,prefetch_related,3,62.039
+10000,prefetch_related,4,48.259
+10000,prefetch_related,5,47.869
+10000,prefetch_related,6,48.203
+10000,prefetch_related,7,47.924
+10000,prefetch_related,8,62.474
+10000,prefetch_related,9,47.754
+10000,prefetch_related,10,47.269
+10000,prefetch_related,11,49.234
+10000,prefetch_related,12,49.375
+10000,prefetch_related,13,64.92
+10000,prefetch_related,14,49.96
+10000,prefetch_related,15,49.616
+10000,prefetch_related,16,47.924
+10000,prefetch_related,17,48.585
+10000,prefetch_related,18,63.205
+10000,prefetch_related,19,47.698
+10000,prefetch_related,20,47.818
+10000,prefetch_related,21,48.829
+10000,prefetch_related,22,48.724
+10000,prefetch_related,23,62.988
+10000,prefetch_related,24,48.177
+10000,prefetch_related,25,47.733
+10000,prefetch_related,26,49.017
+10000,prefetch_related,27,49.137
+10000,prefetch_related,28,63.33
+10000,prefetch_related,29,49.078
+10000,prefetch_related,30,49.545
+10000,FETCH_PEERS,1,52.759
+10000,FETCH_PEERS,2,73.611
+10000,FETCH_PEERS,3,57.207
+10000,FETCH_PEERS,4,53.746
+10000,FETCH_PEERS,5,70.876
+10000,FETCH_PEERS,6,51.152
+10000,FETCH_PEERS,7,67.767
+10000,FETCH_PEERS,8,51.193
+10000,FETCH_PEERS,9,51.533
+10000,FETCH_PEERS,10,69.191
+10000,FETCH_PEERS,11,51.06
+10000,FETCH_PEERS,12,68.413
+10000,FETCH_PEERS,13,51.567
+10000,FETCH_PEERS,14,55.415
+10000,FETCH_PEERS,15,75.826
+10000,FETCH_PEERS,16,51.109
+10000,FETCH_PEERS,17,67.695
+10000,FETCH_PEERS,18,50.735
+10000,FETCH_PEERS,19,50.315
+10000,FETCH_PEERS,20,65.892
+10000,FETCH_PEERS,21,50.846
+10000,FETCH_PEERS,22,67.368
+10000,FETCH_PEERS,23,50.731
+10000,FETCH_PEERS,24,50.292
+10000,FETCH_PEERS,25,68.36
+10000,FETCH_PEERS,26,50.833
+10000,FETCH_PEERS,27,67.993
+10000,FETCH_PEERS,28,50.847
+10000,FETCH_PEERS,29,50.954
+10000,FETCH_PEERS,30,68.714

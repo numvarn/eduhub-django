@@ -161,7 +161,7 @@ class Enrollment(models.Model):
         Course, on_delete=models.CASCADE
     )
     student = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT
     )
     enrolled_at = models.DateTimeField(auto_now_add=True)
     grade = models.CharField(max_length=2, blank=True)

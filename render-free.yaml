@@ -14,10 +14,7 @@ services:
     plan: free
     healthCheckPath: /healthz/
     autoDeployTrigger: checksPass
-    dockerCommand: >-
-      sh -c "python manage.py migrate
-      && python manage.py setup_roles
-      && exec gunicorn eduhub.wsgi --access-logfile -"
+    dockerCommand: sh start-free.sh
     envVars:
       - key: DATABASE_URL
         fromDatabase:

@@ -5,7 +5,7 @@
 รายวิชา 4122625 โปรแกรมภาษาคอมพิวเตอร์ชั้นสูง มหาวิทยาลัยราชภัฏศรีสะเกษ
 ผู้สอน ผศ.พิศาล สุขขี
 
-โค้ดในคลังนี้เป็นฉบับเมื่อจบบทที่ 13
+โค้ดในคลังนี้เป็นฉบับเมื่อจบบทที่ 14
 
 ## สิ่งที่ต้องติดตั้งก่อน
 
@@ -92,6 +92,7 @@ python manage.py test --settings=eduhub.settings.test
 | `Dockerfile`, `compose.yaml`, `nginx.conf` | การรันด้วย Docker (บทที่ 13) |
 | `render.yaml` | การติดตั้งบน Render (บทที่ 13) |
 | `render-free.yaml` | การสาธิตบน Render ด้วยแผนฟรี ไม่มีตัวทำงาน |
+| `eduhub/settings/vercel.py`, `vercel.json`, `build-vercel.sh` | การติดตั้งบน Vercel ร่วมกับ Neon (บทที่ 14) |
 
 ## ข้อควรระวัง
 

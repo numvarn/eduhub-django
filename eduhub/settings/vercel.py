@@ -7,9 +7,10 @@ for name in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_URL"):
         ALLOWED_HOSTS.append(host)  # noqa: F405
 
 # ต่อฐานข้อมูลผ่านตัวรวมการเชื่อมต่อ (Connection Pooler)
-DATABASES["default"][  # noqa: F405
-    "DISABLE_SERVER_SIDE_CURSORS"
-] = True
+DATABASES["default"] |= {  # noqa: F405
+    "CONN_MAX_AGE": 0,
+    "DISABLE_SERVER_SIDE_CURSORS": True,
+}
 
 # ไม่มีตัวทำงานแยก จึงทำงานให้เสร็จภายในคำร้องขอเดียวกัน
 TASKS["default"]["BACKEND"] = (  # noqa: F405

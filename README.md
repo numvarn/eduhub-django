@@ -91,6 +91,7 @@ python manage.py test --settings=eduhub.settings.test
 | `templates/` และ `static/` | เทมเพลตกลางและไฟล์ CSS |
 | `Dockerfile`, `compose.yaml`, `nginx.conf` | การรันด้วย Docker (บทที่ 13) |
 | `render.yaml` | การติดตั้งบน Render (บทที่ 13) |
+| `render-free.yaml` | การสาธิตบน Render ด้วยแผนฟรี ไม่มีตัวทำงาน |
 
 ## ข้อควรระวัง
 

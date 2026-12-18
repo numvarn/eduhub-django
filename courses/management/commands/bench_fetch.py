@@ -1,6 +1,7 @@
 # ไฟล์ courses/management/commands/bench_fetch.py
 # งานทดลองประกอบบทที่ 6: เปรียบเทียบวิธีอ่าน ForeignKey 4 วิธี
-# python manage.py bench_fetch --sizes 100 1000 10000 --repeat 30
+# python manage.py bench_fetch
+# python manage.py bench_fetch --delay-ms 1 --output bench_network.csv
 import csv
 import platform
 import statistics
@@ -11,7 +12,6 @@ import django
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import connection, models, transaction
-from django.test.utils import CaptureQueriesContext
 
 from courses.models import Category, Course
 
@@ -21,6 +21,20 @@ METHODS = {
     "prefetch_related": lambda q: q.prefetch_related("category"),
     "FETCH_PEERS": lambda q: q.fetch_mode(models.FETCH_PEERS),
 }
+
+
+class QueryMeter:
+    """นับคำสั่ง SQL เองและหน่วงเวลาเพื่อจำลองเครือข่าย"""
+
+    def __init__(self, delay_ms: float = 0) -> None:
+        self.count = 0
+        self.delay = delay_ms / 1000
+
+    def __call__(self, execute, sql, params, many, context):
+        self.count += 1
+        if self.delay:
+            time.sleep(self.delay)
+        return execute(sql, params, many, context)
 
 
 def read_all(queryset) -> None:
@@ -37,6 +51,10 @@ class Command(BaseCommand):
         )
         parser.add_argument("--repeat", type=int, default=30)
         parser.add_argument("--categories", type=int, default=50)
+        parser.add_argument(
+            "--delay-ms", type=float, default=0,
+            help="เวลาหน่วงต่อคำสั่ง ใช้จำลองฐานข้อมูลที่อยู่คนละเครื่อง",
+        )
         parser.add_argument("--output", default="bench_fetch.csv")
 
     def handle(self, *args, **options):
@@ -55,7 +73,10 @@ class Command(BaseCommand):
             with transaction.atomic():
                 self.create_rows(size, options["categories"])
                 for name, build in METHODS.items():
-                    row = self.measure(name, build, size, options["repeat"])
+                    row = self.measure(
+                        name, build, size,
+                        options["repeat"], options["delay_ms"],
+                    )
                     results.append(row)
                     self.stdout.write(
                         f"{size:>6} {name:<18} {row['queries']:>6} คำสั่ง "
@@ -84,17 +105,23 @@ class Command(BaseCommand):
             cursor.execute("ANALYZE courses_course")
             cursor.execute("ANALYZE courses_category")
 
-    def measure(self, name, build, size: int, repeat: int) -> dict:
+    def measure(
+        self, name, build, size: int, repeat: int, delay_ms: float
+    ) -> dict:
         def queryset():
             return build(Course.objects.filter(code__startswith="B"))
 
-        with CaptureQueriesContext(connection) as queries:
+        meter = QueryMeter()
+        with connection.execute_wrapper(meter):
             read_all(queryset())  # นับคำสั่งและอุ่นเครื่องไปพร้อมกัน
-            count = len(queries)
         times = []
         for _ in range(repeat):
             start = time.perf_counter()
-            read_all(queryset())
+            if delay_ms:
+                with connection.execute_wrapper(QueryMeter(delay_ms)):
+                    read_all(queryset())
+            else:
+                read_all(queryset())
             times.append((time.perf_counter() - start) * 1000)
         tracemalloc.start()
         read_all(queryset())
@@ -102,7 +129,8 @@ class Command(BaseCommand):
         tracemalloc.stop()
         q1, median, q3 = statistics.quantiles(times, n=4)
         return {
-            "rows": size, "method": name, "queries": count,
+            "rows": size, "method": name, "queries": meter.count,
             "median_ms": round(median, 3), "iqr_ms": round(q3 - q1, 3),
             "peak_kb": round(peak, 1), "repeat": repeat,
+            "delay_ms": delay_ms,
         }

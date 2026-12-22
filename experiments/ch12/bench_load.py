@@ -80,17 +80,30 @@ def measure(pool, port: int, users: int, requests: int) -> dict:
         pool.submit(simulate_users, port, n, per_user) for n in split(users)
     ]
     rows = [row for job in jobs for row in job.result()]
+    return summarize(rows)
+
+
+def summarize(rows: list[tuple]) -> dict:
+    """ใช้ช่วงการวัดเดียวกันทุกค่า นับเฉพาะคำขอสำเร็จใน W, λ และ L"""
     times = sorted((end - began) * 1000 for began, end, ok in rows if ok)
     wall = max(r[1] for r in rows) - min(r[0] for r in rows)
     failed = sum(not ok for *_, ok in rows)
     if not times:
         raise SystemExit("ทุกคำร้องขอล้มเหลว ตรวจข้อความของ Gunicorn")
+    if wall <= 0:
+        raise ValueError("ช่วงวัดต้องยาวกว่าศูนย์")
+    # พื้นที่ใต้กราฟจำนวนคำขอสำเร็จที่กำลังดำเนินการ หารด้วยช่วงวัด
+    elapsed_ms = sum(times)
     return {
         "median": statistics.median(times),
         "p95": times[max(0, -(-len(times) * 95 // 100) - 1)],
         "rate": len(times) / wall,
         "failed": failed * 100 / len(rows),
         "requests": len(rows),
+        "successes": len(times),
+        "wall_s": wall,
+        "mean_ms": elapsed_ms / len(times),
+        "mean_inflight": elapsed_ms / (1000 * wall),
     }
 
 
@@ -216,7 +229,7 @@ def run_server(pool, workers, db_name, folder, options) -> list[list]:
     print("ผู้ใช้  มัธยฐาน ms  P95 ms  คำร้องขอ/วินาที  ล้มเหลว %")
     for users in options.users:
         group = [row[3:] for row in rows if row[1] == users]
-        median, p95, rate, failed, _ = map(statistics.median, zip(*group))
+        median, p95, rate, failed, _ = map(statistics.median, zip(*(r[:5] for r in group)))
         print(
             f"{users:5d}  {median:10.1f}  {p95:6.1f}"
             f"  {rate:15.1f}  {failed:9.1f}"
@@ -230,10 +243,11 @@ def save(path: str, rows: list[list]) -> None:
         writer.writerow([
             "โพรเซส", "ผู้ใช้", "รอบ", "มัธยฐาน (ms)", "P95 (ms)",
             "คำร้องขอต่อวินาที", "ล้มเหลว (%)", "จำนวนคำร้องขอ",
+            "สำเร็จ", "ช่วงวัด (s)", "เฉลี่ย W (ms)", "เฉลี่ย L (คำร้องขอ)",
         ])
         for row in rows:
             writer.writerow(
-                [round(x, 2) if isinstance(x, float) else x for x in row]
+                row
             )
     print("\nบันทึกผลที่", path)
 

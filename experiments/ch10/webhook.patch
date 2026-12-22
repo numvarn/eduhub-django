@@ -1,0 +1,70 @@
+--- a/courses/api.py
++++ b/courses/api.py
+@@ -1,6 +1,5 @@
+ # ไฟล์ courses/api.py
+ from django.core.exceptions import ValidationError
+-from django.db.models import Q
+ from django.forms.models import model_to_dict
+ from django.http import HttpRequest
+ from django.shortcuts import get_object_or_404
+@@ -11,6 +10,7 @@ from accounts.auth import TokenAuth
+ from .forms import CourseForm
+ from .models import Course
+ from .schemas import CourseIn, CourseOut
++from .services import search_courses
+ 
+ router = Router(tags=["รายวิชา"])
+ 
+@@ -26,11 +26,9 @@ def list_courses(
+ ):
+     """ค้นหารายวิชาที่เปิดสอน แบ่งหน้าละ 5 รายการ"""
+     q = q.strip()
+-    courses = visible_courses().filter(is_active=True)
+-    if q:
+-        courses = courses.filter(
+-            Q(code__icontains=q) | Q(title__icontains=q)
+-        )
++    courses = search_courses(q).select_related(
++        "category"
++    ).prefetch_related("tags")
+     if level:
+         courses = courses.filter(level=level)
+     return courses
+--- a/courses/services.py
++++ b/courses/services.py
+@@ -2,6 +2,7 @@
+ import logging
+ from functools import partial
+ from django.db import transaction
++from django.db.models import Q, QuerySet
+ from .models import Course, Enrollment
+ from .tasks import send_enrollment_email
+ 
+@@ -32,3 +33,13 @@ def enroll_in_courses(student, codes: list[str]) -> int:
+             send_enrollment_email.enqueue, enrollment.pk
+         ))
+     return len(codes)
++
++def search_courses(keyword: str = "") -> QuerySet[Course]:
++    """รายวิชาที่เปิดสอนและตรงกับคำค้น ใช้ร่วมกันทุกช่องทาง"""
++    courses = Course.objects.filter(is_active=True)
++    if keyword:
++        courses = courses.filter(
++            Q(code__icontains=keyword)
++            | Q(title__icontains=keyword)
++        )
++    return courses
+--- a/eduhub/api.py
++++ b/eduhub/api.py
+@@ -4,9 +4,11 @@ from django.http import HttpRequest, HttpResponse
+ from ninja import NinjaAPI
+ from ninja.errors import ValidationError as SchemaError
+ from courses.api import router as courses_router
++from courses.webhook import router as webhook_router
+ 
+ api = NinjaAPI(title="EduHub API", version="1.0.0")
+ api.add_router("/courses", courses_router)
++api.add_router("/webhooks", webhook_router)
+ 
+ @api.exception_handler(ValidationError)
+ def on_validation_error(

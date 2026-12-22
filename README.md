@@ -79,7 +79,7 @@ python manage.py db_worker --queue-name "*"
 python manage.py test --settings=eduhub.settings.test
 ```
 
-ต้องผ่านทั้งหมด 27 รายการ
+ต้องผ่านทั้งหมด 30 รายการ
 
 ## โครงสร้างโปรเจกต์
 
@@ -92,8 +92,13 @@ python manage.py test --settings=eduhub.settings.test
 | `Dockerfile`, `compose.yaml`, `nginx.conf` | การรันด้วย Docker (บทที่ 13) |
 | `render.yaml` | การติดตั้งบน Render (บทที่ 13) |
 | `render-free.yaml` | การสาธิตบน Render ด้วยแผนฟรี ไม่มีตัวทำงาน |
-| `experiments/ch06/` | ผลการทดลองเปรียบเทียบวิธีดึงข้อมูล (บทที่ 6) |
-| `experiments/ch12/` | การทดสอบภาระของหน้ารายการรายวิชา (บทที่ 12) |
+| `experiments/ch06/` | การเปรียบเทียบวิธีดึงข้อมูลและวิธีตัดสต็อก (บทที่ 6) |
+| `experiments/ch08/` | การทดลองวางกฎตรวจสอบข้อมูลไว้คนละชั้น (บทที่ 8) |
+| `experiments/ch10/` | ตัวอย่างเสริม Webhook สำหรับแชตบอต (บทที่ 10) |
+| `experiments/ch11/` | การเปรียบเทียบคิวบน PostgreSQL กับ Celery ที่ใช้ Redis (บทที่ 11) |
+| `experiments/ch12/` | การทดสอบภาระของหน้ารายการรายวิชา และการแยกปัจจัยที่ทำให้ผลต่างกัน (บทที่ 12) |
+| `experiments/ch14/` | สคริปต์ทดลองตัวรวมการเชื่อมต่อและวัดเวลาตอบสนอง (บทที่ 14) |
+| `experiments/repeat_20261219/` | ผลการทดลองซ้ำของบทที่ 6 และบทที่ 12 วันที่ 19 ธันวาคม 2569 |
 | `eduhub/settings/vercel.py`, `vercel.json`, `build-vercel.sh` | การติดตั้งบน Vercel ร่วมกับ Neon (บทที่ 14) |
 
 ## ข้อควรระวัง

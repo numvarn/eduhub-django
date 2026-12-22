@@ -1,0 +1,9 @@
+﻿rows,method,queries,median_ms,iqr_ms,peak_kb,repeat,delay_ms
+100,ปกติ (FETCH_ONE),101,12.83,0.236,174.0,10,0
+100,select_related,1,0.85,0.058,147.2,10,0
+100,prefetch_related,2,1.101,0.111,210.8,10,0
+100,FETCH_PEERS,2,1.134,0.029,225.7,10,0
+1000,ปกติ (FETCH_ONE),1001,126.11,1.009,1565.3,10,0
+1000,select_related,1,6.053,0.17,1506.0,10,0
+1000,prefetch_related,2,5.231,0.235,1862.6,10,0
+1000,FETCH_PEERS,2,5.517,0.108,1993.7,10,0

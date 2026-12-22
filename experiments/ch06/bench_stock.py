@@ -112,6 +112,19 @@ def lock_product(pk):
     order.save(update_fields=["accepted"])
 
 
+@transaction.atomic
+def conditional_update(pk):
+    order = get_order(pk, join_lock=False)
+    time.sleep(WORK_SECONDS)
+    changed = Durian.objects.filter(
+        pk=order.durian_id, quantity__gte=order.quantity
+    ).update(quantity=F("quantity") - order.quantity)
+    if not changed:
+        raise OutOfStock
+    order.accepted = True
+    order.save(update_fields=["accepted"])
+
+
 def read_then_save_join(pk):
     read_then_save(pk, join_lock=True)
 
@@ -120,6 +133,7 @@ METHODS = {
     "อ่านแล้วบันทึกกลับ": read_then_save,
     "นิพจน์ F": f_expression,
     "ล็อกแถวสินค้า": lock_product,
+    "เงื่อนไขใน update": conditional_update,
     "อ่านแล้วบันทึกกลับ + ล็อกผ่าน JOIN": read_then_save_join,
 }
 

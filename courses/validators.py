@@ -26,3 +26,13 @@ def validate_pdf_signature(file) -> None:
             raise ValidationError(
                 "เนื้อหาไฟล์ไม่ใช่ PDF", code="invalid_pdf"
             )
+
+def validate_zip_signature(file) -> None:
+    """ตรวจว่าไฟล์ .docx .pptx และ .zip มีเนื้อหาเป็น ZIP จริง"""
+    if file.name.lower().endswith((".docx", ".pptx", ".zip")):
+        header = file.read(4)
+        file.seek(0)
+        if header != b"PK\x03\x04":
+            raise ValidationError(
+                "เนื้อหาไฟล์ไม่ตรงกับนามสกุล", code="invalid_zip"
+            )

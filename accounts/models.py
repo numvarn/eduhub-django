@@ -1,6 +1,8 @@
 # ไฟล์ accounts/models.py (ฉบับเต็ม ใช้แทนไฟล์เดิม)
 import hashlib
 import secrets
+from pathlib import Path
+from uuid import uuid4
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
@@ -18,6 +20,11 @@ class User(AbstractUser):
         )],
     )
 
+def avatar_path(instance, filename: str) -> str:
+    """ตั้งชื่อภาพประจำตัวใหม่ ไม่เก็บชื่อไฟล์เดิมของผู้ใช้"""
+    suffix = Path(filename).suffix.lower()
+    return f"avatars/{uuid4().hex}{suffix}"
+
 class Profile(models.Model):
     """ข้อมูลแนะนำตัวที่ไม่เกี่ยวกับการยืนยันตัวตน"""
     user = models.OneToOneField(
@@ -28,7 +35,7 @@ class Profile(models.Model):
         "แนะนำตัว", max_length=500, blank=True
     )
     avatar = models.ImageField(
-        "ภาพประจำตัว", upload_to="avatars/", blank=True,
+        "ภาพประจำตัว", upload_to=avatar_path, blank=True,
         validators=[validate_file_size],
     )
 

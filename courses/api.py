@@ -25,6 +25,7 @@ def list_courses(
     request: HttpRequest, q: str = "", level: str | None = None
 ):
     """ค้นหารายวิชาที่เปิดสอน แบ่งหน้าละ 5 รายการ"""
+    q = q.strip()
     courses = visible_courses().filter(is_active=True)
     if q:
         courses = courses.filter(
@@ -84,8 +85,13 @@ def update_course(
     "/{code}", response={204: None}, auth=TokenAuth()
 )
 def delete_course(request: HttpRequest, code: str):
-    """ลบรายวิชา"""
-    get_managed_course(
+    """ลบรายวิชาที่ยังไม่มีผู้ลงทะเบียน"""
+    course = get_managed_course(
         request.auth, code, "courses.delete_course"
-    ).delete()
+    )
+    if course.students.exists():
+        raise HttpError(
+            409, "มีผู้ลงทะเบียนแล้ว ให้ปิดการสอนแทนการลบ"
+        )
+    course.delete()
     return Status(204, None)

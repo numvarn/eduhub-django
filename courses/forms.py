@@ -69,6 +69,14 @@ class CourseForm(BootstrapFormMixin, forms.ModelForm):
             )
         return code
 
+    def clean_tuition_fee(self):
+        fee = self.cleaned_data["tuition_fee"]
+        if fee < 0:
+            raise forms.ValidationError(
+                "ค่าธรรมเนียมต้องไม่ติดลบ", code="fee_negative"
+            )
+        return fee
+
     def clean(self):
         cleaned_data = super().clean()
         credits = cleaned_data.get("credits")
@@ -78,7 +86,7 @@ class CourseForm(BootstrapFormMixin, forms.ModelForm):
                 self.add_error(
                     "category", "รายวิชาที่เปิดสอนต้องระบุหมวดหมู่"
                 )
-        if credits and fee is not None:
+        if credits is not None and fee is not None:
             limit = credits * self.MAX_FEE_PER_CREDIT
             if fee > limit:
                 raise forms.ValidationError(

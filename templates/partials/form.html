@@ -6,7 +6,9 @@
 {% for field in form %}
     <div class="mb-3">
         {% if field.use_fieldset %}
-            <fieldset>
+            <fieldset {% if field.aria_describedby %}
+                aria-describedby="{{ field.aria_describedby }}"
+                {% endif %}>
             <legend class="form-label fs-6">
                 {{ field.label }}
             </legend>

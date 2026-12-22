@@ -40,7 +40,11 @@
             <a href="{{ material.file.url }}">
                 {{ material.title }}
             </a>
-            ({{ material.file.size|filesizeformat }})
+            {% if material.file_size is None %}
+                (ไม่พบไฟล์)
+            {% else %}
+                ({{ material.file_size|filesizeformat }})
+            {% endif %}
         </li>
     {% empty %}
         <li>ยังไม่มีเอกสาร</li>

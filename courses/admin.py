@@ -30,7 +30,9 @@ class CourseAdmin(admin.ModelAdmin):
     readonly_fields = ["total_hours", "created_at"]
     fieldsets = [
         ("ข้อมูลรายวิชา", {
-            "fields": [("code", "title"), "category", "tags"],
+            "fields": [
+                ("code", "title"), "category", "tags", "cover",
+            ],
         }),
         ("การจัดการเรียนการสอน", {
             "fields": [
@@ -62,7 +64,10 @@ class CourseAdmin(admin.ModelAdmin):
     def student_count(self, obj) -> int:
         return obj._student_count
 
-    @admin.action(description="ปิดการเปิดสอนรายวิชาที่เลือก")
+    @admin.action(
+        description="ปิดการเปิดสอนรายวิชาที่เลือก",
+        permissions=["change"],
+    )
     def close_courses(self, request, queryset):
         updated = queryset.update(is_active=False)
         self.message_user(

@@ -8,7 +8,7 @@ from django.db.models import F
 from django.urls import reverse
 from .validators import (
     validate_document, validate_file_size,
-    validate_pdf_signature,
+    validate_pdf_signature, validate_zip_signature,
 )
 
 def material_path(instance, filename: str) -> str:
@@ -16,6 +16,11 @@ def material_path(instance, filename: str) -> str:
     suffix = Path(filename).suffix.lower()
     folder = f"materials/{instance.course.code}"
     return f"{folder}/{uuid4().hex}{suffix}"
+
+def cover_path(instance, filename: str) -> str:
+    """ตั้งชื่อภาพใหม่ ไม่เก็บชื่อไฟล์เดิมของผู้ใช้"""
+    suffix = Path(filename).suffix.lower()
+    return f"covers/{uuid4().hex}{suffix}"
 
 class Category(models.Model):
     name = models.CharField("ชื่อหมวดหมู่", max_length=100)
@@ -83,7 +88,7 @@ class Course(models.Model):
         related_name="enrolled_courses",
     )
     cover = models.ImageField(
-        "ภาพหน้าปก", upload_to="covers/", blank=True,
+        "ภาพหน้าปก", upload_to=cover_path, blank=True,
         validators=[validate_file_size],
     )
     instructor = models.ForeignKey(
@@ -127,7 +132,7 @@ class CourseMaterial(models.Model):
         "ไฟล์", upload_to=material_path,
         validators=[
             validate_document, validate_file_size,
-            validate_pdf_signature,
+            validate_pdf_signature, validate_zip_signature,
         ],
     )
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -139,6 +144,14 @@ class CourseMaterial(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+    @property
+    def file_size(self) -> int | None:
+        """ขนาดไฟล์เป็นไบต์ หรือ None เมื่อไม่พบไฟล์"""
+        try:
+            return self.file.size
+        except FileNotFoundError:
+            return None
 
 class CourseSyllabus(models.Model):
     # One-to-One: หนึ่งรายวิชามีประมวลรายวิชาได้หนึ่งชุด

@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
             name="cover",
             field=models.ImageField(
                 blank=True,
-                upload_to="covers/",
+                upload_to=courses.models.cover_path,
                 validators=[courses.validators.validate_file_size],
                 verbose_name="ภาพหน้าปก",
             ),
@@ -51,6 +51,7 @@ class Migration(migrations.Migration):
                             ),
                             courses.validators.validate_file_size,
                             courses.validators.validate_pdf_signature,
+                            courses.validators.validate_zip_signature,
                         ],
                         verbose_name="ไฟล์",
                     ),
